@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرنامج الروحاني للبطاقات - 52 ورقة باصرة</title>
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --background-color: #2c3e50;
+            --text-color: #ecf0f1;
+            --card-bg: #34495e;
+            --gold-color: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--background-color), #1a1a2e);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        select, input, button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            background: var(--primary-color);
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="range"] {
+            width: 200px;
+        }
+
+        .text-input {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--primary-color);
+            resize: vertical;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            perspective: 1000px;
+        }
+
+        .card {
+            height: 250px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            border-radius: 15px;
+            transition: all 0.6s ease;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            z-index: 2;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--accent-color), #e67e22);
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        .card.flipped .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .card.flipped .card-back {
+            transform: rotateY(0);
+        }
+
+        .card-symbol {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .card-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .card-details {
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold-color);
+        }
+
+        .card-suit {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(142, 68, 173, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+
+        .card-info {
+            margin-top: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .info-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .theme-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .theme-option.active {
+            border-color: white;
+        }
+
+        .theme-1 { background: linear-gradient(135deg, #8e44ad, #3498db); }
+        .theme-2 { background: linear-gradient(135deg, #e74c3c, #e67e22); }
+        .theme-3 { background: linear-gradient(135deg, #1abc9c, #2ecc71); }
+        .theme-4 { background: linear-gradient(135deg, #9b59b6, #34495e); }
+
+        .classic-mode .card {
+            background: white;
+            color: black;
+        }
+
+        .classic-mode .card-front {
+            background: white;
+            color: black;
+            border: 2px solid #333;
+        }
+
+        .classic-mode .card-back {
+            background: repeating-linear-gradient(45deg, #f0f0f0, #f0f0f0 10px, #e0e0e0 10px, #e0e0e0 20px);
+            color: #333;
+        }
+
+        .classic-mode .card-number {
+            color: #333;
+        }
+
+        .classic-mode .hearts, .classic-mode .diamonds {
+            color: #e74c3c;
+        }
+
+        .classic-mode .clubs, .classic-mode .spades {
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .card {
+                height: 200px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>البرنامج الروحاني للبطاقات - 52 ورقة باصرة</h1>
+            <p>استكشف عالم البطاقات الروحانية من الباصرة والتاروت والإيتشينغ</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="cardType">نوع البطاقات:</label>
+                <select id="cardType">
+                    <option value="basara">ورق الباصرة الكامل (52)</option>
+                    <option value="tarot">التاروت</option>
+                    <option value="iching">الإيتشينغ</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="cardCount">عدد البطاقات:</label>
+                <input type="range" id="cardCount" min="6" max="52" value="12">
+                <span id="countDisplay">12</span>
+            </div>
+
+            <div class="control-group">
+                <label for="zoomLevel">مستوى التكبير:</label>
+                <input type="range" id="zoomLevel" min="50" max="200" value="100">
+                <span id="zoomDisplay">100%</span>
+            </div>
+
+            <div class="control-group">
+                <label>الوضع:</label>
+                <div>
+                    <button id="modernMode">الوضع الحديث</button>
+                    <button id="classicMode">الوضع القديم</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>الخلفية:</label>
+                <div class="theme-selector">
+                    <div class="theme-option theme-1 active" data-theme="1"></div>
+                    <div class="theme-option theme-2" data-theme="2"></div>
+                    <div class="theme-option theme-3" data-theme="3"></div>
+                    <div class="theme-option theme-4" data-theme="4"></div>
+                </div>
+            </div>
+
+            <button id="shuffleBtn">خلط وعرض البطاقات</button>
+        </div>
+
+        <div class="text-input">
+            <label for="customText">أدخل النص لعرضه على البطاقات (كلمة كلمة):</label>
+            <textarea id="customText" placeholder="اكتب النص هنا..."></textarea>
+            <div style="margin-top: 10px;">
+                <button id="applyText">تطبيق النص على البطاقات</button>
+                <button id="resetText" style="background: var(--accent-color); margin-right: 10px;">إعادة النص الأصلي</button>
+            </div>
+        </div>
+
+        <div class="cards-container" id="cardsContainer">
+            <!-- البطاقات سيتم إنشاؤها هنا بواسطة JavaScript -->
+        </div>
+    </div>
+
+    <div class="modal" id="cardModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle">تفاصيل البطاقة</h2>
+            <div class="card-info" id="cardInfo">
+                <!-- معلومات البطاقة ستظهر هنا -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات البطاقات الكاملة
+        const cardData = {
+            basara: [
+                // القلوب (Hearts)
+                { name: "آس القلوب", symbol: "♥", suit: "hearts", number: 1, details: "يمثل الحب والفرح والعلاقات الإيجابية", 
+                  spiritual: { name: "الودود", zodiac: "الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "يوسف", letter: "و" } },
+                { name: "2 القلوب", symbol: "♥", suit: "hearts", number: 2, details: "يشير إلى الشراكة والتعاون", 
+                  spiritual: { name: "الجميل", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "الرحمن", letter: "ر" } },
+                { name: "3 القلوب", symbol: "♥", suit: "hearts", number: 3, details: "يمثل النمو والازدهار العاطفي", 
+                  spiritual: { name: "الرزاق", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الواقعة", letter: "و" } },
+                { name: "4 القلوب", symbol: "♥", suit: "hearts", number: 4, details: "يدل على الاستقرار والأمان العاطفي", 
+                  spiritual: { name: "المؤمن", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "النور", letter: "ن" } },
+                { name: "5 القلوب", symbol: "♥", suit: "hearts", number: 5, details: "يشير إلى التغييرات العاطفية", 
+                  spiritual: { name: "المحيط", zodiac: "الأسد", nature: "ناري", day: "الأحد", servant: "شمسي", surah: "الشمس", letter: "ش" } },
+                { name: "6 القلوب", symbol: "♥", suit: "hearts", number: 6, details: "يمثل الانسجام والتوازن العاطفي", 
+                  spiritual: { name: "العدل", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "المطففين", letter: "ط" } },
+                { name: "7 القلوب", symbol: "♥", suit: "hearts", number: 7, details: "يدل على التأمل والبحث الداخلي", 
+                  spiritual: { name: "اللطيف", zodiac: "الميزان", nature: "هوائي", day: "الجمعة", servant: "زهراني", surah: "الأنعام", letter: "ا" } },
+                { name: "8 القلوب", symbol: "♥", suit: "hearts", number: 8, details: "يشير إلى التواصل العاطفي", 
+                  spiritual: { name: "الوهاب", zodiac: "العقرب", nature: "مائي", day: "الثلاثاء", servant: "مريخي", surah: "ص", letter: "ص" } },
+                { name: "9 القلوب", symbol: "♥", suit: "hearts", number: 9, details: "يمثل الرضا والإشباع العاطفي", 
+                  spiritual: { name: "الرقيب", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "الحجرات", letter: "ح" } },
+                { name: "10 القلوب", symbol: "♥", suit: "hearts", number: 10, details: "يدل على اكتمال دورة عاطفية", 
+                  spiritual: { name: "المجيب", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "غافر", letter: "غ" } },
+                { name: "أمير القلوب", symbol: "♥", suit: "hearts", number: 11, details: "يمثل الشاب العاطفي", 
+                  spiritual: { name: "القوي", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "القمر", letter: "ق" } },
+                { name: "ملكة القلوب", symbol: "♥", suit: "hearts", number: 12, details: "تمثل المرأة المحبة", 
+                  spiritual: { name: "الغفور", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مشتري", surah: "الزمر", letter: "ز" } },
+                { name: "ملك القلوب", symbol: "♥", suit: "hearts", number: 13, details: "يمثل الرجل العاطفي", 
+                  spiritual: { name: "الملك", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "الملك", letter: "م" } },
+
+                // الديناري (Diamonds)
+                { name: "آس الديناري", symbol: "♦", suit: "diamonds", number: 1, details: "يمثل الثروة والفرص المادية", 
+                  spiritual: { name: "الرزاق", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الواقعة", letter: "و" } },
+                { name: "2 الديناري", symbol: "♦", suit: "diamonds", number: 2, details: "يشير إلى التوازن المالي", 
+                  spiritual: { name: "المقسط", zodiac: "الميزان", nature: "هوائي", day: "الجمعة", servant: "زهراني", surah: "الحديد", letter: "ح" } },
+                { name: "3 الديناري", symbol: "♦", suit: "diamonds", number: 3, details: "يمثل النمو المالي", 
+                  spiritual: { name: "الغني", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "التغابن", letter: "ت" } },
+                { name: "4 الديناري", symbol: "♦", suit: "diamonds", number: 4, details: "يدل على الاستقرار المالي", 
+                  spiritual: { name: "الوكيل", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "النساء", letter: "ن" } },
+                { name: "5 الديناري", symbol: "♦", suit: "diamonds", number: 5, details: "يشير إلى التغييرات المالية", 
+                  spiritual: { name: "الجبار", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "الحشر", letter: "ح" } },
+                { name: "6 الديناري", symbol: "♦", suit: "diamonds", number: 6, details: "يمثل العطاء والكرم", 
+                  spiritual: { name: "الوهاب", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "ص", letter: "ص" } },
+                { name: "7 الديناري", symbol: "♦", suit: "diamonds", number: 7, details: "يدل على الحكمة في التعامل المالي", 
+                  spiritual: { name: "الحكيم", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "لقمان", letter: "ل" } },
+                { name: "8 الديناري", symbol: "♦", suit: "diamonds", number: 8, details: "يشير إلى العمل الجاد والنجاح", 
+                  spiritual: { name: "المتين", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "الذاريات", letter: "ذ" } },
+                { name: "9 الديناري", symbol: "♦", suit: "diamonds", number: 9, details: "يمثل الثمار والنتائج", 
+                  spiritual: { name: "الخالق", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "فاطر", letter: "ف" } },
+                { name: "10 الديناري", symbol: "♦", suit: "diamonds", number: 10, details: "يدل على الوفرة والازدهار", 
+                  spiritual: { name: "الرافع", zodiac: "الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "الرعد", letter: "ر" } },
+                { name: "أمير الديناري", symbol: "♦", suit: "diamonds", number: 11, details: "يمثل الشاب الطموح", 
+                  spiritual: { name: "المعز", zodiac: "الأسد", nature: "ناري", day: "الأحد", servant: "شمسي", surah: "آل عمران", letter: "ع" } },
+                { name: "ملكة الديناري", symbol: "♦", suit: "diamonds", number: 12, details: "تمثل المرأة الثرية", 
+                  spiritual: { name: "المقدم", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "القيامة", letter: "ق" } },
+                { name: "ملك الديناري", symbol: "♦", suit: "diamonds", number: 13, details: "يمثل الرجل الثري", 
+                  spiritual: { name: "المتعالي", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "الأعلى", letter: "ا" } },
+
+                // البستوني (Clubs)
+                { name: "آس البستوني", symbol: "♣", suit: "clubs", number: 1, details: "يمثل النجاح والطموح", 
+                  spiritual: { name: "القادر", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "القدر", letter: "ق" } },
+                { name: "2 البستوني", symbol: "♣", suit: "clubs", number: 2, details: "يشير إلى التعاون في العمل", 
+                  spiritual: { name: "الجامع", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مشتري", surah: "الجمعة", letter: "ج" } },
+                { name: "3 البستوني", symbol: "♣", suit: "clubs", number: 3, details: "يمثل الإبداع والابتكار", 
+                  spiritual: { name: "الباعث", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "البقرة", letter: "ب" } },
+                { name: "4 البستوني", symbol: "♣", suit: "clubs", number: 4, details: "يدل على الاستقرار الوظيفي", 
+                  spiritual: { name: "المقسط", zodiac: "الميزان", nature: "هوائي", day: "الجمعة", servant: "زهراني", surah: "المائدة", letter: "م" } },
+                { name: "5 البستوني", symbol: "♣", suit: "clubs", number: 5, details: "يشير إلى التحديات المهنية", 
+                  spiritual: { name: "الخافض", zodiac: "العقرب", nature: "مائي", day: "الثلاثاء", servant: "مريخي", surah: "الرحمن", letter: "ر" } },
+                { name: "6 البستوني", symbol: "♣", suit: "clubs", number: 6, details: "يمثل التقدير والنجاح", 
+                  spiritual: { name: "الرافع", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "الرعد", letter: "ر" } },
+                { name: "7 البستوني", symbol: "♣", suit: "clubs", number: 7, details: "يدل على المنافسة والتفوق", 
+                  spiritual: { name: "المذل", zodiac: "الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "آل عمران", letter: "ع" } },
+                { name: "8 البستوني", symbol: "♣", suit: "clubs", number: 8, details: "يشير إلى العمل الدؤوب", 
+                  spiritual: { name: "القيوم", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "البقرة", letter: "ب" } },
+                { name: "9 البستوني", symbol: "♣", suit: "clubs", number: 9, details: "يمثل الإنجازات والجوائز", 
+                  spiritual: { name: "الوارث", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "الحجر", letter: "ح" } },
+                { name: "10 البستوني", symbol: "♣", suit: "clubs", number: 10, details: "يدل على التكريم والمنصب", 
+                  spiritual: { name: "المتعال", zodiac: "الأسد", nature: "ناري", day: "الأحد", servant: "شمسي", surah: "النحل", letter: "ن" } },
+                { name: "أمير البستوني", symbol: "♣", suit: "clubs", number: 11, details: "يمثل الشاب الطموح", 
+                  spiritual: { name: "البديع", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "البقرة", letter: "ب" } },
+                { name: "ملكة البستوني", symbol: "♣", suit: "clubs", number: 12, details: "تمثل المرأة الناجحة", 
+                  spiritual: { name: "الباقي", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "الرحمن", letter: "ر" } },
+                { name: "ملك البستوني", symbol: "♣", suit: "clubs", number: 13, details: "يمثل الرجل الناجح", 
+                  spiritual: { name: "الغني", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "التغابن", letter: "ت" } },
+
+                // السباتي (Spades)
+                { name: "آس السباتي", symbol: "♠", suit: "spades", number: 1, details: "يمثل التحديات والتحول", 
+                  spiritual: { name: "المحيط", zodiac: "العقرب", nature: "مائي", day: "الثلاثاء", servant: "مريخي", surah: "هود", letter: "ه" } },
+                { name: "2 السباتي", symbol: "♠", suit: "spades", number: 2, details: "يشير إلى الصعوبات", 
+                  spiritual: { name: "القابض", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "البقرة", letter: "ب" } },
+                { name: "3 السباتي", symbol: "♠", suit: "spades", number: 3, details: "يمثل الخسارة أو الانفصال", 
+                  spiritual: { name: "الباسط", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مشتري", surah: "الإسراء", letter: "ا" } },
+                { name: "4 السباتي", symbol: "♠", suit: "spades", number: 4, details: "يدل على الراحة بعد المشقة", 
+                  spiritual: { name: "الخافض", zodiac: "الميزان", nature: "هوائي", day: "الجمعة", servant: "زهراني", surah: "الرحمن", letter: "ر" } },
+                { name: "5 السباتي", symbol: "♠", suit: "spades", number: 5, details: "يشير إلى الصراع", 
+                  spiritual: { name: "المنتقم", zodiac: "الحمل", nature: "ناري", day: "الثلاثاء", servant: "مريخي", surah: "الزمر", letter: "ز" } },
+                { name: "6 السباتي", symbol: "♠", suit: "spades", number: 6, details: "يمثل التغلب على العقبات", 
+                  spiritual: { name: "التواب", zodiac: "الثور", nature: "ترابي", day: "الجمعة", servant: "زهراني", surah: "النور", letter: "ن" } },
+                { name: "7 السباتي", symbol: "♠", suit: "spades", number: 7, details: "يدل على النصيحة والحكمة", 
+                  spiritual: { name: "العفو", zodiac: "الجوزاء", nature: "هوائي", day: "الأربعاء", servant: "عطاردي", surah: "النساء", letter: "ن" } },
+                { name: "8 السباتي", symbol: "♠", suit: "spades", number: 8, details: "يشير إلى القيود", 
+                  spiritual: { name: "الرؤوف", zodiac: "السرطان", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "التوبة", letter: "ت" } },
+                { name: "9 السباتي", symbol: "♠", suit: "spades", number: 9, details: "يمثل القلق والهم", 
+                  spiritual: { name: "مالك الملك", zodiac: "الأسد", nature: "ناري", day: "الأحد", servant: "شمسي", surah: "الملك", letter: "م" } },
+                { name: "10 السباتي", symbol: "♠", suit: "spades", number: 10, details: "يدل على نهاية صعبة", 
+                  spiritual: { name: "ذو الجلال والإكرام", zodiac: "العذراء", nature: "ترابي", day: "الأربعاء", servant: "عطاردي", surah: "الرحمن", letter: "ر" } },
+                { name: "أمير السباتي", symbol: "♠", suit: "spades", number: 11, details: "يمثل الشاب المتحدي", 
+                  spiritual: { name: "المقسط", zodiac: "القوس", nature: "ناري", day: "الخميس", servant: "مشتري", surah: "المائدة", letter: "م" } },
+                { name: "ملكة السباتي", symbol: "♠", suit: "spades", number: 12, details: "تمثل المرأة القوية", 
+                  spiritual: { name: "الجامع", zodiac: "الجدي", nature: "ترابي", day: "السبت", servant: "زحلي", surah: "الجمعة", letter: "ج" } },
+                { name: "ملك السباتي", symbol: "♠", suit: "spades", number: 13, details: "يمثل الرجل الحكيم", 
+                  spiritual: { name: "الغني", zodiac: "الدلو", nature: "هوائي", day: "السبت", servant: "زحلي", surah: "التغابن", letter: "ت" } }
+            ],
+            tarot: [
+                { name: "الكاهن", symbol: "🜂", details: "البصيرة الروحية والتوجيه", 
+                  spiritual: { name: "العليم", zodiac: "الحوت", nature: "مائي", day: "الخميس", servant: "مائي", surah: "النجم", letter: "ك" } },
+                { name: "الكاهنة العليا", symbol: "🜁", details: "الحدس والأسرار", 
+                  spiritual: { name: "الحكيم", zodiac: "القمر", nature: "مائي", day: "الاثنين", servant: "قمري", surah: "القمر", letter: "ل" } }
+            ],
+            iching: [
+                { name: "تشيان", symbol: "☰", details: "الإبداع والقوة", 
+                  spiritual: { name: "الخلاق", zodiac: "السماء", nature: "قوي", day: "الأحد", servant: "سماء", surah: "الإخلاص", letter: "ء" } }
+            ]
+        };
+
+        // العناصر الرئيسية
+        const cardsContainer = document.getElementById('cardsContainer');
+        const cardTypeSelect = document.getElementById('cardType');
+        const cardCountInput = document.getElementById('cardCount');
+        const countDisplay = document.getElementById('countDisplay');
+        const zoomLevelInput = document.getElementById('zoomLevel');
+        const zoomDisplay = document.getElementById('zoomDisplay');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const modernModeBtn = document.getElementById('modernMode');
+        const classicModeBtn = document.getElementById('classicMode');
+        const themeOptions = document.querySelectorAll('.theme-option');
+        const customTextArea = document.getElementById('customText');
+        const applyTextBtn = document.getElementById('applyText');
+        const resetTextBtn = document.getElementById('resetText');
+        const cardModal = document.getElementById('cardModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const cardInfo = document.getElementById('cardInfo');
+
+        // متغيرات الحالة
+        let currentCards = [];
+        let currentTextWords = [];
+        let currentWordIndex = 0;
+        let isClassicMode = false;
+        let originalCardDetails = {};
+
+        // تهيئة البرنامج
+        function init() {
+            updateCardCountDisplay();
+            updateZoomDisplay();
+            shuffleAndDisplayCards();
+            
+            // إضافة مستمعي الأحداث
+            cardCountInput.addEventListener('input', updateCardCountDisplay);
+            zoomLevelInput.addEventListener('input', updateZoomDisplay);
+            shuffleBtn.addEventListener('click', shuffleAndDisplayCards);
+            modernModeBtn.addEventListener('click', setModernMode);
+            classicModeBtn.addEventListener('click', setClassicMode);
+            applyTextBtn.addEventListener('click', applyTextToCards);
+            resetTextBtn.addEventListener('click', resetCardText);
+            closeModal.addEventListener('click', () => cardModal.style.display = 'none');
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    setTheme(option.dataset.theme);
+                });
+            });
+            
+            // إغلاق النافذة المنبثقة بالنقر خارجها
+            window.addEventListener('click', (e) => {
+                if (e.target === cardModal) {
+                    cardModal.style.display = 'none';
+                }
+            });
+        }
+
+        // تحديث عرض عدد البطاقات
+        function updateCardCountDisplay() {
+            countDisplay.textContent = cardCountInput.value;
+        }
+
+        // تحديث عرض مستوى التكبير
+        function updateZoomDisplay() {
+            zoomDisplay.textContent = `${zoomLevelInput.value}%`;
+            cardsContainer.style.transform = `scale(${zoomLevelInput.value / 100})`;
+        }
+
+        // تفعيل الوضع الحديث
+        function setModernMode() {
+            isClassicMode = false;
+            document.body.classList.remove('classic-mode');
+            displayCards();
+        }
+
+        // تفعيل الوضع القديم
+        function setClassicMode() {
+            isClassicMode = true;
+            document.body.classList.add('classic-mode');
+            displayCards();
+        }
+
+        // خلط وعرض البطاقات
+        function shuffleAndDisplayCards() {
+            const cardType = cardTypeSelect.value;
+            const cardCount = parseInt(cardCountInput.value);
+            
+            // الحصول على مجموعة البطاقات المطلوبة
+            let cards = [...cardData[cardType]];
+            
+            // إذا كان عدد البطاقات المطلوبة أكبر من المتوفر، نكرر بعض البطاقات
+            while (cards.length < cardCount) {
+                cards = cards.concat([...cardData[cardType]]);
+            }
+            
+            // خلط البطاقات
+            currentCards = shuffleArray(cards).slice(0, cardCount);
+            
+            // حفظ التفاصيل الأصلية
+            currentCards.forEach(card => {
+                originalCardDetails[card.name] = card.details;
+            });
+            
+            // عرض البطاقات
+            displayCards();
+            
+            // إعادة تعيين النص المخصص
+            currentTextWords = [];
+            currentWordIndex = 0;
+        }
+
+        // خلط المصفوفة
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // عرض البطاقات
+        function displayCards() {
+            cardsContainer.innerHTML = '';
+            
+            currentCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                
+                // إعداد رمز الرسمة بناءً على النوع
+                let suitSymbol = '';
+                let suitClass = '';
+                if (card.suit === 'hearts') {
+                    suitSymbol = '♥';
+                    suitClass = 'hearts';
+                } else if (card.suit === 'diamonds') {
+                    suitSymbol = '♦';
+                    suitClass = 'diamonds';
+                } else if (card.suit === 'clubs') {
+                    suitSymbol = '♣';
+                    suitClass = 'clubs';
+                } else if (card.suit === 'spades') {
+                    suitSymbol = '♠';
+                    suitClass = 'spades';
+                }
+                
+                cardElement.innerHTML = `
+                    <div class="card-front">
+                        <div class="card-number">${getCardNumberDisplay(card.number)}</div>
+                        <div class="card-symbol ${suitClass}">${suitSymbol}</div>
+                        <div class="card-name">${card.name}</div>
+                        <div class="card-details">${card.details}</div>
+                        <div class="card-suit ${suitClass}">${suitSymbol}</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-details">${card.details}</div>
+                    </div>
+                `;
+                
+                cardElement.addEventListener('click', () => showCardDetails(card));
+                cardsContainer.appendChild(cardElement);
+            });
+        }
+
+        // الحصول على عرض رقم البطاقة
+        function getCardNumberDisplay(number) {
+            if (number === 1) return 'A';
+            if (number === 11) return 'J';
+            if (number === 12) return 'Q';
+            if (number === 13) return 'K';
+            return number;
+        }
+
+        // عرض تفاصيل البطاقة
+        function showCardDetails(card) {
+            modalTitle.textContent = card.name;
+            
+            const spiritual = card.spiritual;
+            cardInfo.innerHTML = `
+                <div class="info-item">
+                    <div class="info-title">التفاصيل:</div>
+                    <div>${card.details}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">اسم الله:</div>
+                    <div>${spiritual.name}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">البرج:</div>
+                    <div>${spiritual.zodiac}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الطبيعة:</div>
+                    <div>${spiritual.nature}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">اليوم:</div>
+                    <div>${spiritual.day}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الخادم:</div>
+                    <div>${spiritual.servant}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">السورة:</div>
+                    <div>${spiritual.surah}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-title">الحرف:</div>
+                    <div>${spiritual.letter}</div>
+                </div>
+            `;
+            
+            cardModal.style.display = 'flex';
+        }
+
+        // تطبيق النص على البطاقات
+        function applyTextToCards() {
+            const text = customTextArea.value.trim();
+            if (!text) return;
+            
+            // تقسيم النص إلى كلمات
+            currentTextWords = text.split(/\s+/);
+            currentWordIndex = 0;
+            
+            // تطبيق الكلمات على البطاقات واحدة تلو الأخرى
+            const cardElements = document.querySelectorAll('.card');
+            cardElements.forEach((card, index) => {
+                if (currentWordIndex < currentTextWords.length) {
+                    const word = currentTextWords[currentWordIndex];
+                    const cardDetails = card.querySelector('.card-details');
+                    cardDetails.textContent = word;
+                    currentCards[index].details = word;
+                    currentWordIndex++;
+                }
+            });
+        }
+
+        // إعادة النص الأصلي للبطاقات
+        function resetCardText() {
+            currentCards.forEach(card => {
+                card.details = originalCardDetails[card.name];
+            });
+            displayCards();
+            currentTextWords = [];
+            currentWordIndex = 0;
+            customTextArea.value = '';
+        }
+
+        // تغيير السمة
+        function setTheme(theme) {
+            const root = document.documentElement;
+            
+            if (theme === '1') {
+                root.style.setProperty('--primary-color', '#8e44ad');
+                root.style.setProperty('--secondary-color', '#3498db');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #1a1a2e)';
+            } else if (theme === '2') {
+                root.style.setProperty('--primary-color', '#e74c3c');
+                root.style.setProperty('--secondary-color', '#e67e22');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #c0392b)';
+            } else if (theme === '3') {
+                root.style.setProperty('--primary-color', '#1abc9c');
+                root.style.setProperty('--secondary-color', '#2ecc71');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #16a085)';
+            } else if (theme === '4') {
+                root.style.setProperty('--primary-color', '#9b59b6');
+                root.style.setProperty('--secondary-color', '#34495e');
+                document.body.style.background = 'linear-gradient(135deg, #2c3e50, #8e44ad)';
+            }
+        }
+
+        // بدء التشغيل
+        init();
+    </script>
+</body>
+</html>
